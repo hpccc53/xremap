@@ -4,9 +4,12 @@ mod common;
 
 #[cfg(feature = "ipc-type")]
 fn compose_available() -> bool {
-    let exists = std::fs::exists("/usr/share/X11/locale/compose.dir").unwrap_or_default();
+    let exists = std::fs::exists("/usr/share/X11/locale").unwrap_or_default();
+    let exists2 = std::fs::exists("/usr/share/X11/locale/compose.dir").unwrap_or_default();
     println!("compose.dir exists: {:?}", exists);
-    println!("locale exists: {:?}", std::fs::exists("/usr/share/X11/locale/compose.dir").unwrap_or_default());
+    println!("locale exists: {:?}", exists2);
+    assert!(exists);
+    assert!(exists2);
     exists
 }
 
